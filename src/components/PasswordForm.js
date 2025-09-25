@@ -8,6 +8,7 @@ const PasswordForm = () => {
 
     function onResetInput(e) {
        ref.current.type = 'password';
+       setPassword('');
     }
 
     function onReveal(e) {
@@ -18,11 +19,11 @@ const PasswordForm = () => {
         <div>
             <form onSubmit={(e) => e.preventDefault()} >
                 <p>
-                    <input name="password" type="password" value="password"  ref={ref} />
+                    <input name="password" type="password" value={password} ref={ref} onChange={(e) => setPassword(e.target.value)} />
                 </p>
                 <button onClick={onReveal}>reveal password</button>
                 <button onClick={onResetInput}>reset input</button>
-                <PasswordStrength password={ref.current.value} />
+                <PasswordStrength password={password} />
             </form>
         </div>
     );
